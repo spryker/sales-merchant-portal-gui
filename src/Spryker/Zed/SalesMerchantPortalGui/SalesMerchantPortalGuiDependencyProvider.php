@@ -324,6 +324,8 @@ class SalesMerchantPortalGuiDependencyProvider extends AbstractBundleDependencyP
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\SalesMerchantPortalGuiExtension\Dependency\Plugin\MerchantOrderItemTableExpanderPluginInterface>
      */
     protected function getMerchantOrderItemTableExpanderPlugins(): array
