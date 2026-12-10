@@ -8,7 +8,6 @@
 namespace Spryker\Zed\SalesMerchantPortalGui\Communication\Controller;
 
 use Generated\Shared\Transfer\MerchantOrderCriteriaTransfer;
-use Spryker\Zed\Kernel\Communication\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -17,7 +16,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * @method \Spryker\Zed\SalesMerchantPortalGui\Communication\SalesMerchantPortalGuiCommunicationFactory getFactory()
  * @method \Spryker\Zed\SalesMerchantPortalGui\Persistence\SalesMerchantPortalGuiRepositoryInterface getRepository()
  */
-class ItemListController extends AbstractController
+class ItemListController extends AbstractSalesMerchantPortalGuiController
 {
     /**
      * @var string
@@ -30,11 +29,7 @@ class ItemListController extends AbstractController
     protected const PARAM_MERCHANT_ORDER_ID = 'merchant-order-id';
 
     /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
      * @throws \Symfony\Component\HttpKernel\Exception\NotFoundHttpException
-     *
-     * @return \Symfony\Component\HttpFoundation\Response
      */
     public function tableDataAction(Request $request): Response
     {
@@ -49,7 +44,7 @@ class ItemListController extends AbstractController
                     ->setWithItems(true),
             );
 
-        if (!$merchantOrderTransfer) {
+        if (!$merchantOrderTransfer || !$this->isMerchantOrderBelongsCurrentMerchant($merchantOrderTransfer)) {
             throw new NotFoundHttpException(sprintf('Merchant order not found for id %d.', $idMerchantOrder));
         }
 
@@ -61,8 +56,6 @@ class ItemListController extends AbstractController
     }
 
     /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
      * @return array<int>
      */
     protected function getMerchantOrderItemIds(Request $request): array
